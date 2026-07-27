@@ -1,0 +1,27 @@
+# Environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+
+# Secrets
+.env
+*.key
+
+# Models (downloaded via `make models`)
+models/
+*.task
+*.onnx
+
+# Data & artifacts
+data/
+captures/
+selftest_output.jpg
+*.mp4
+*.avi
+logs/
+*.log

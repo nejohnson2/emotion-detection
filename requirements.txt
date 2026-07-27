@@ -1,0 +1,8 @@
+# Pinned to the versions verified on macOS (Apple Silicon), Python 3.12.
+# Inference is CPU/ONNX only, so these work unchanged on Linux.
+mediapipe==0.10.35
+hsemotion-onnx==0.3.1
+onnxruntime==1.28.0
+opencv-python==5.0.0.93
+numpy==2.5.1
+tqdm==4.70.0
