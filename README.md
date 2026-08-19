@@ -25,10 +25,37 @@ webcam frame (BGR)
 
 Two models, both CPU-only, both downloaded by `make models`:
 
-| Role | Model | Notes |
-|---|---|---|
-| Landmarks | MediaPipe `face_landmarker.task` (float16) | 3.6 MB, 478 points/face |
-| Emotion | HSEmotion `enet_b0_8_best_vgaf` | 15 MB, EfficientNet-B0, AffectNet, 8 classes |
+| Role | Weights file | Architecture | Trained on | Size |
+|---|---|---|---|---|
+| Landmarks | MediaPipe `face_landmarker.task` (float16) | BlazeFace + mesh regressor | Google's internal face corpus | 3.6 MB |
+| Emotion | HSEmotion `enet_b0_8_best_vgaf` | EfficientNet-B0 | ImageNet → VGGFace2 → **AffectNet** | 15 MB |
+
+### Reading the emotion model's name
+
+`enet_b0_8_best_vgaf` describes the *checkpoint*, not the training data:
+
+| Fragment | Meaning |
+|---|---|
+| `enet_b0` | EfficientNet-B0 architecture |
+| `8` | 8 output classes |
+| `best_vgaf` | the checkpoint that scored best on the VGAF benchmark |
+
+**The `vgaf` suffix does not mean the model was trained on VGAF.** VGAF
+("Video level Group AFfect") and AFEW ("Acted Facial Expression In The Wild")
+are EmotiW *video* benchmarks used only to select among checkpoints. Training
+was on **AffectNet** — ~291k web images hand-labelled with 8 emotion
+categories ([Mollahosseini et al., 2017](https://arxiv.org/abs/1708.03985)).
+The sibling `enet_b0_8_best_afew` is the same recipe with a different
+checkpoint chosen; the two score 61.32% and 60.95% on AffectNet 8-class, which
+is why they behave so similarly.
+
+AffectNet's taxonomy is the sole reason the kiosk shows these eight particular
+words — including Contempt, which is why it needs suppressing (see below).
+
+Reported accuracy for `enet_b0_8_best_vgaf`: **61.32%** on AffectNet 8-class,
+64.57% on 7-class. Competitive for this benchmark, but it means the model is
+wrong on roughly two frames in five. Happiness and Neutral carry most of that
+accuracy; the rare classes carry most of the error.
 
 The emotion model runs on **ONNX Runtime CPU**, so the same code and the same
 pinned dependencies run unchanged on Apple Silicon and on Linux — no CUDA, no

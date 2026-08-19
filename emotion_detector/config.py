@@ -19,9 +19,9 @@ DISPLAY_NAMES = {
     "Contempt": "SMIRK",
     "Disgust": "DISGUST",
     "Fear": "AFRAID",
-    "Happiness": "SMILE",
+    "Happiness": "HAPPY",
     "Neutral": "NEUTRAL",
-    "Sadness": "FROWN",
+    "Sadness": "SAD",
     "Surprise": "SURPRISED",
 }
 
